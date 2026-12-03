@@ -46,7 +46,6 @@ public class MyDate {
     }
 
     public MyDate(int day, Months month, int year) {
-        validateYear(year);
         validateMonth(month);
         validateDay(day, month, year);
 
@@ -68,7 +67,10 @@ public class MyDate {
     }
 
     public void setDay(int day) {
-        validateDay(day, this.month, this.year);
+        if (day < 1 || day > daysInMonth(this.month, this.year)) {
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
+        }
+
         this.day = day;
     }
 
@@ -83,7 +85,6 @@ public class MyDate {
     }
 
     public void setYear(int year) {
-        validateYear(year);
 
         if (this.day > daysInMonth(this.month, year)) {
             throw new IllegalArgumentException(ERR_INVALID_YEAR);
@@ -92,21 +93,23 @@ public class MyDate {
         this.year = year;
     }
 
-    private void validateYear(int year) {
-        if (year < 0) {
-            throw new IllegalArgumentException(ERR_INVALID_YEAR);
-        }
-    }
+
 
     private void validateMonth(Months month) {
         if (month == null) {
             throw new IllegalArgumentException(ERR_INVALID_MONTH);
         }
+
     }
 
     private void validateDay(int day, Months month, int year) {
-        if (day < 1 || day > daysInMonth(month, year)) {
+
+        if (day < 1 || day > 31) {
             throw new IllegalArgumentException(ERR_INVALID_DAY);
+        }
+
+        if (day > daysInMonth(month, year)) {
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
         }
     }
 
